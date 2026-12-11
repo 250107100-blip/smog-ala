@@ -1,0 +1,3 @@
+city,threshold,share_bad_heating,share_bad_non_heating,chi2,dof,p_naive,cramers_v
+Almaty,35.5,0.6144,0.0148,230.0388,1,0.0,0.6314
+Astana,35.5,0.1496,0.0285,22.4258,1,0.0,0.1922

@@ -1,0 +1,11 @@
+# raw downloads and intermediate files are re-created by the scripts
+data/raw/
+data/interim/
+data/synthetic/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+.DS_Store
+# keep: data/processed/ (small, used by the dashboard), reports/, notebooks/

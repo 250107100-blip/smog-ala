@@ -1,0 +1,245 @@
+[
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Daily files read: 3,419; completely empty or unreadable files",
+  "action": "Skipped (nothing to read)",
+  "n_affected": 0,
+  "n_before": 3419,
+  "n_after": 3419,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Raw rows loaded (all pollutants, all stations)",
+  "action": "-",
+  "n_affected": 0,
+  "n_before": 293784,
+  "n_after": 293784,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Values that are not numbers (e.g. 'N/A', empty string)",
+  "action": "Removed",
+  "n_affected": 0,
+  "n_before": 293784,
+  "n_after": 293784,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Timestamps are local time with a UTC offset, and the offset is not constant",
+  "action": "Parsed each string with its own offset and converted to UTC. Local time is rebuilt later with the IANA zone Asia/Almaty (UTC+6 -> UTC+5 on 2024-03-01)",
+  "n_affected": 293784,
+  "n_before": 293784,
+  "n_after": 293784,
+  "note": "offsets seen: +05:00 (284,113), +06:00 (9,671); unparsable timestamps removed: 0"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Other pollutants share the same files (e.g. no2, o3)",
+  "action": "Dropped: this project is about particulate matter",
+  "n_affected": 196275,
+  "n_before": 293784,
+  "n_after": 97509,
+  "note": "relativehumidity: 49,707, temperature: 49,707, um003: 49,707, pm1: 47,154"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "PM readings in units other than ug/m3",
+  "action": "Dropped (not comparable)",
+  "n_affected": 0,
+  "n_before": 97509,
+  "n_after": 97509,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Exact duplicate rows (same station, sensor, time and value)",
+  "action": "Kept one copy",
+  "n_affected": 0,
+  "n_before": 97509,
+  "n_after": 97509,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Same station, sensor and time reported twice with different values (files patched after the fact)",
+  "action": "Replaced by the median of the reported values",
+  "n_affected": 0,
+  "n_before": 97509,
+  "n_after": 97509,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Sentinel codes such as -999",
+  "action": "Set to missing",
+  "n_affected": 3580,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Negative concentrations (physically impossible; sensor offset error)",
+  "action": "Set to missing",
+  "n_affected": 19,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Implausibly high values (> 1000 ug/m3 for PM2.5; sensor saturation)",
+  "action": "Set to missing",
+  "n_affected": 9984,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Exact zeros (can be a sensor floor rather than real air)",
+  "action": "Kept, only counted",
+  "n_affected": 3861,
+  "n_before": null,
+  "n_after": null,
+  "note": "zeros are valid for low-resolution reference monitors in clean air"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Some sensors report every 5-10 minutes, others hourly",
+  "action": "Aggregated everything to hourly means (n_obs keeps the number of readings)",
+  "n_affected": 6341,
+  "n_before": 97509,
+  "n_after": 75537,
+  "note": "timestamp convention (start vs end of the hour) differs between providers and is not corrected; see limitations in the README"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Stuck sensors: the same value for >= 8 consecutive hours",
+  "action": "Set to missing",
+  "n_affected": 151,
+  "n_before": null,
+  "n_after": null,
+  "note": "sensitivity of the threshold (hours -> flagged readings): 6 h -> 169, 8 h -> 151, 12 h -> 151, 24 h -> 151"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Isolated one-hour spikes (> 150 ug/m3 and >4x both neighbouring hours)",
+  "action": "Set to missing; sustained pollution episodes are kept",
+  "n_affected": 5,
+  "n_before": null,
+  "n_after": null,
+  "note": "the rule needs both neighbours, so real multi-hour smog episodes are not touched"
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Files of stations that are not in stations.csv with selected == True",
+  "action": "Dropped",
+  "n_affected": 0,
+  "n_before": 75537,
+  "n_after": 75537,
+  "note": ""
+ },
+ {
+  "dataset": "OpenAQ measurements",
+  "issue": "Stations with fewer than 180 days that have >= 18 valid PM2.5 hours",
+  "action": "Dropped the whole station",
+  "n_affected": 2395,
+  "n_before": 75537,
+  "n_after": 73142,
+  "note": "dropped location ids: 6398066, 6439740, 6470061"
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "Raw hourly rows loaded (all cities)",
+  "action": "-",
+  "n_affected": 0,
+  "n_before": 103680,
+  "n_after": 103680,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "Duplicate hours (city, timestamp)",
+  "action": "Kept first",
+  "n_affected": 0,
+  "n_before": 103680,
+  "n_after": 103680,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "relative_humidity_2m outside [0, 100] (physically impossible)",
+  "action": "Clipped to the valid range",
+  "n_affected": 0,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "cloud_cover outside [0, 100] (physically impossible)",
+  "action": "Clipped to the valid range",
+  "n_affected": 0,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "temperature_2m outside [-60, 55] (physically impossible)",
+  "action": "Set to missing",
+  "n_affected": 0,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "surface_pressure outside [600, 1100] (physically impossible)",
+  "action": "Set to missing",
+  "n_affected": 0,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "wind_speed_10m outside [0, 60] (physically impossible)",
+  "action": "Set to missing",
+  "n_affected": 0,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "Wind direction is an angle (359 deg and 1 deg are neighbours); averaging it is wrong",
+  "action": "Converted to u/v flow components, which can be averaged",
+  "n_affected": 103680,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "Missing hourly values (nulls or missing hours)",
+  "action": "Linear interpolation for gaps up to 3 h; longer gaps stay missing",
+  "n_affected": 8736,
+  "n_before": null,
+  "n_after": null,
+  "note": "missing before filling -> boundary_layer_height: 8736"
+ },
+ {
+  "dataset": "Open-Meteo weather (ERA5)",
+  "issue": "Values actually filled by interpolation",
+  "action": "-",
+  "n_affected": 6,
+  "n_before": null,
+  "n_after": null,
+  "note": ""
+ }
+]

@@ -1,0 +1,11 @@
+split,scope,model,n,mae,rmse,r2,bias,pr_auc_bad_day,f1_bad_day,bad_day_share,mae_skill_vs_persistence
+test,all cities,persistence,244,6.0185,9.091,0.6286,-0.1215,0.7761,0.7077,0.1352,0.0
+test,all cities,climatology,244,14.5566,18.5828,-0.5516,13.2839,0.6044,0.6383,0.1352,-1.4187
+test,all cities,ridge_history,244,7.9534,10.1881,0.5336,1.899,0.7826,0.4348,0.1352,-0.3215
+test,all cities,ridge_weather,244,9.4483,11.11,0.4454,6.468,0.8493,0.7463,0.1352,-0.5699
+test,all cities,gbm_weather,244,8.9722,13.164,0.2214,7.3797,0.8868,0.7945,0.1352,-0.4908
+test,Almaty,persistence,244,6.0185,9.091,0.6286,-0.1215,0.7761,0.7077,0.1352,0.0
+test,Almaty,climatology,244,14.5566,18.5828,-0.5516,13.2839,0.6044,0.6383,0.1352,-1.4187
+test,Almaty,ridge_history,244,7.9534,10.1881,0.5336,1.899,0.7826,0.4348,0.1352,-0.3215
+test,Almaty,ridge_weather,244,9.4483,11.11,0.4454,6.468,0.8493,0.7463,0.1352,-0.5699
+test,Almaty,gbm_weather,244,8.9722,13.164,0.2214,7.3797,0.8868,0.7945,0.1352,-0.4908

@@ -1,0 +1,15 @@
+city,feature,n,rho,p_naive,n_eff,p_adjusted
+Almaty,temp_mean,577,-0.7364,0.0,88.4356,0.0
+Almaty,wind_mean,577,-0.4554,0.0,244.1882,0.0
+Almaty,pressure_mean,577,0.3776,0.0,156.7349,0.0
+Almaty,cloud_mean,577,0.146,0.0004,239.882,0.0237
+Almaty,precip_sum,577,-0.133,0.0014,458.9536,0.0043
+Almaty,calm_clear_night_hours,577,-0.0854,0.0403,281.1835,0.1531
+Almaty,blh_mean,519,-0.8379,0.0,117.1846,0.0
+Astana,temp_mean,607,-0.3142,0.0,151.7039,0.0001
+Astana,wind_mean,607,-0.4846,0.0,301.4363,0.0
+Astana,pressure_mean,607,0.4313,0.0,201.263,0.0
+Astana,cloud_mean,607,-0.1744,0.0,283.8711,0.0032
+Astana,precip_sum,607,-0.4138,0.0,457.1211,0.0
+Astana,calm_clear_night_hours,607,0.1656,0.0,426.7327,0.0006
+Astana,blh_mean,435,-0.5541,0.0,164.5005,0.0

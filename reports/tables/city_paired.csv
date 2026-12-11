@@ -1,0 +1,2 @@
+city_a,city_b,paired_days,median_a,median_b,median_of_differences,wilcoxon_stat,p_naive,spearman_between_cities
+Almaty,Astana,195,20.6877,11.125,8.8338,1722.0,0.0,0.2281

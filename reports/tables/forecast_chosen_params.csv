@@ -1,0 +1,4 @@
+model,params,valid_mae
+ridge_history,"(100,)",21.077574459392576
+ridge_weather,"(100,)",15.54622283993559
+gbm_weather,"(3, 0.05, 200, 1.0)",13.399066723169984
